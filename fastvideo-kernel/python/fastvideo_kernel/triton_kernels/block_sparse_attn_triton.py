@@ -738,7 +738,8 @@ def triton_block_sparse_attn_forward(q, k, v, q2k_index, q2k_num,
                            Tq,
                            Tkv,
                            HEAD_DIM=D,
-                           STAGE=3)
+                           STAGE=3,
+                           num_stages=3,)
 
     return o, M
 
@@ -812,6 +813,7 @@ def triton_block_sparse_attn_backward(do, q, k, v, o, M, q2k_index, q2k_num,
         BLOCK_M1=BLOCK_M1,
         BLOCK_N1=BLOCK_N1,
         HEAD_DIM=D,
+        num_stages=2,
     )
 
     # dQ kernel: grid over Q blocks
@@ -845,6 +847,7 @@ def triton_block_sparse_attn_backward(do, q, k, v, o, M, q2k_index, q2k_num,
         BLOCK_M2=BLOCK_M2,
         BLOCK_N2=BLOCK_N2,
         HEAD_DIM=D,
+        num_stages=2,
     )
 
     return dq, dk, dv
